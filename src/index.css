@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap");
+
+:root {
+  --ink: #3a2c5e;
+  --ink-soft: #7d6f9e;
+  --pink: #ff9fd2;
+  --lilac: #b3a2ff;
+  --sky: #8fdcff;
+  --peach: #ffcfae;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.8);
+  --line: rgba(255, 255, 255, 0.9);
+  --aurora: linear-gradient(120deg, var(--pink), var(--lilac) 45%, var(--sky));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fdf3fb;
+  overflow-x: hidden;
+}
+
+/* Aurora lembut yang bergerak pelan */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 18% 22%, #ffc4e4 0, transparent 38%),
+    radial-gradient(circle at 82% 16%, #cdbfff 0, transparent 40%),
+    radial-gradient(circle at 74% 84%, #aee8ff 0, transparent 38%),
+    radial-gradient(circle at 16% 82%, #ffdcc2 0, transparent 36%);
+  filter: blur(30px);
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+/* Kilau bintang kecil */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, #fff 0 1px, transparent 2px),
+    radial-gradient(circle, #fff 0 2px, transparent 3px);
+  background-size: 180px 180px, 260px 260px, 340px 340px;
+  background-position: 20px 40px, 130px 150px, 70px 220px;
+  opacity: 0.9;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-3%, -2%) rotate(0deg) scale(1);
+  }
+  to {
+    transform: translate(3%, 3%) rotate(12deg) scale(1.12);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+::selection {
+  background: var(--lilac);
+  color: #fff;
+}
